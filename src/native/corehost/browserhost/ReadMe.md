@@ -45,12 +45,13 @@ intermediate native directories and uses `BrowserWasmApp.CoreCLR.targets`, the s
 used by applications. Interop helpers are generated for the managed framework during each link;
 application relinks generate interop helpers for their own managed assembly closure.
 
-| Prelink | Native EventPipe and diagnostic server | MetadataUpdater |
+| Prelink | Native tracing, EventPipe, and diagnostic server | MetadataUpdater |
 | --- | --- | --- |
 | Development | Supported | Supported |
 | Production | Omitted | Omitted |
 
-Both flavors support in-process managed `EventListener` delivery when `EventSourceSupport` is enabled.
+Both flavors support in-process managed `EventListener` delivery and thread activity IDs when
+`EventSourceSupport` is enabled.
 The Production assets are placed alongside the native libraries in `sharedFramework`. Development
 assets go under `sharedFramework/native-flavors/diagnostics` and ship in the pack under
 `data/native-flavors/diagnostics`, outside the runtime asset group.
